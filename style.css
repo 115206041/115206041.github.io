@@ -1,0 +1,108 @@
+/* 顏色：藍綠色沿用圖表的長條，黃底代表還沒填的欄位 */
+:root {
+  --ink: #222222;
+  --muted: #586365;
+  --teal: #1f6f7a;
+  --wash: #eef4f5;
+  --line: #cfdadb;
+  --fill: #fff0a0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #ffffff;
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.page {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+a { color: var(--teal); text-underline-offset: 0.2em; }
+a:focus-visible, .scroll:focus-visible { outline: 3px solid #f0b400; outline-offset: 3px; }
+
+/* 頁首 */
+header { background: var(--teal); color: #ffffff; padding: 2.75rem 0 1.5rem; }
+header h1 { margin: 0; font-size: 2.1rem; line-height: 1.35; }
+header p { margin: 0.4rem 0 1.5rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+nav a { color: #ffffff; padding: 0.35rem 0; }
+
+/* 段落：電腦上標題在左、內容在右；手機上改成上下排列 */
+section { padding: 2.75rem 0 1rem; }
+section + section { border-top: 3px solid var(--teal); }
+h2 { margin: 0 0 1.25rem; font-size: 1.5rem; line-height: 1.4; }
+h3 { margin: 0; font-size: 1.0625rem; line-height: 1.8; color: var(--teal); }
+section > p { max-width: 46rem; }
+p { margin: 0 0 1rem; }
+
+.row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.row > p:last-child, .row > div > p:last-child { margin-bottom: 0; }
+
+/* 表格 */
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.facts th, .facts td { padding: 0.35rem 0; text-align: left; vertical-align: top; }
+.facts th { width: 7rem; font-weight: 400; color: var(--muted); }
+.facts tr:first-child th, .facts tr:first-child td { padding-top: 0; }
+
+.scroll { overflow-x: auto; }
+.numbers th, .numbers td {
+  padding: 0.55rem 0.75rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.numbers thead th { background: var(--wash); font-size: 0.875rem; line-height: 1.5; vertical-align: bottom; }
+.numbers th:first-child { text-align: left; }
+
+/* 圖表 */
+figure { margin: 0; }
+figure a { display: block; }
+img { display: block; max-width: 100%; height: auto; }
+figcaption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
+
+/* 檔案清單、步驟、程式輸出 */
+.files { margin: 0; }
+.files dt { font-weight: 700; }
+.files dd { margin: 0 0 0.9rem; }
+.files dd:last-child { margin-bottom: 0; }
+ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+code, pre { font-family: Consolas, Menlo, "Noto Sans Mono", monospace; font-size: 0.9em; }
+code { background: var(--wash); padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: var(--wash);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 任務 B 的資料提醒 */
+.note { margin-bottom: 1.5rem; padding-left: 1rem; border-left: 4px solid var(--teal); }
+
+/* 待填欄位 */
+mark { background: var(--fill); color: var(--ink); padding: 0.1em 0.3em; }
+.todo { background: var(--fill); padding: 1rem 1.25rem; }
+.todo p { margin: 0 0 0.25rem; }
+.todo ul { margin: 0; padding-left: 1.25rem; }
+
+@media (max-width: 40rem) {
+  header { padding-top: 2rem; }
+  header h1 { font-size: 1.65rem; }
+  .row { grid-template-columns: 1fr; gap: 0.5rem; }
+  .facts th { width: 6rem; }
+}

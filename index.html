@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 輔助學習實驗成果</title>
+  <meta name="description" content="行政統計學「AI 輔助學習實驗」成果：中央極限定理模擬，以及 JASP 與 AI 問卷分析的核對。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  填寫方式：搜尋「待填」，把整個 <mark>…</mark>（或 <div class="todo">…</div>）換成你的內容。
+  全部填完後，頁面上不應該再有黃底。
+-->
+
+<header>
+  <div class="page">
+    <h1>AI 輔助學習實驗成果</h1>
+    <p>行政統計學｜<mark>［待填：系級］</mark>｜<mark>［待填：姓名］</mark></p>
+    <nav aria-label="本頁段落">
+      <a href="#about">實驗說明</a>
+      <a href="#task-a">任務 A</a>
+      <a href="#task-b">任務 B</a>
+      <a href="#chat">AI 對話紀錄</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ==================== 實驗說明 ==================== -->
+  <section id="about">
+    <h2>實驗說明</h2>
+    <p>本頁整理我在行政統計學「AI 輔助學習實驗」完成的兩項任務。任務 A 配合課本第 8 章「抽樣分配」，用擲骰子的模擬觀察多次抽樣後，樣本平均數會形成什麼樣的分配。任務 B 用 JASP 分析一份問卷，再用 AI 寫的程式重算同一個分析，核對兩邊的結果。</p>
+    <p>使用的 AI 服務是 Claude。程式、試算表與網頁版面由 AI 協助製作，圖表的解讀與結論由我撰寫。</p>
+  </section>
+
+  <!-- ==================== 任務 A ==================== -->
+  <section id="task-a">
+    <h2>任務 A｜用 AI 模擬中央極限定理</h2>
+
+    <div class="row">
+      <h3>模擬設定</h3>
+      <table class="facts">
+        <tr><th scope="row">母體</th><td>一顆公平骰子（點數 1 到 6，機率各 1/6），母體平均 3.5，母體標準差 1.708</td></tr>
+        <tr><th scope="row">每組擲幾次</th><td>1 次（對照）、5 次、30 次</td></tr>
+        <tr><th scope="row">重複組數</th><td>各 1,000 組，每組算出一個平均點數</td></tr>
+        <tr><th scope="row">工具</th><td>Python 3.13（NumPy 2.5、Matplotlib 3.11）</td></tr>
+        <tr><th scope="row">亂數種子</th><td>20261227（製作當天的日期）</td></tr>
+      </table>
+    </div>
+
+    <div class="row">
+      <h3>圖表</h3>
+      <figure>
+        <a href="figures/clt_dice.png"><img src="figures/clt_dice.png" width="1600" height="1760"
+          alt="中央極限定理模擬直方圖，由上到下是每組擲 1 次、5 次、30 次的平均點數分配，各 1,000 組，橫軸為 1 到 6 點，縱軸為組數。"></a>
+        <figcaption>三張圖的橫軸與縱軸刻度相同。黑線是理論常態曲線，虛線是母體平均 3.5。點圖可以看原始大小。</figcaption>
+      </figure>
+    </div>
+
+    <div class="row">
+      <h3>結果摘要</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="任務 A 結果摘要表">
+        <table class="numbers">
+          <thead>
+            <tr>
+              <th scope="col">每組<br>擲幾次</th>
+              <th scope="col">1,000 個平均<br>的平均</th>
+              <th scope="col">1,000 個平均<br>的標準差</th>
+              <th scope="col">理論標準差<br>σ/√n</th>
+              <th scope="col">最小</th>
+              <th scope="col">最大</th>
+              <th scope="col">平均落在<br>3 到 4 點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1 次</th><td>3.446</td><td>1.738</td><td>1.708</td><td>1.00</td><td>6.00</td><td>319 組</td></tr>
+            <tr><th scope="row">5 次</th><td>3.501</td><td>0.790</td><td>0.764</td><td>1.00</td><td>5.40</td><td>539 組</td></tr>
+            <tr><th scope="row">30 次</th><td>3.499</td><td>0.320</td><td>0.312</td><td>2.47</td><td>4.63</td><td>891 組</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row">
+      <h3>我的解讀</h3>
+      <!-- 寫好後，把整個 <div class="todo">…</div> 換成 <p>你的解讀</p> -->
+      <div class="todo">
+        <p>［待填：用自己的話寫，回答下面四個問題］</p>
+        <ul>
+          <li>各張圖的中心大約在哪裡？</li>
+          <li>哪一張最集中？</li>
+          <li>形狀有什麼變化？</li>
+          <li>圖上每一筆觀察值代表什麼？</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <h3>檔案下載</h3>
+      <dl class="files">
+        <dt><a href="simulate.py">simulate.py</a></dt>
+        <dd>模擬程式，執行後產生資料、設定與圖表。</dd>
+        <dt><a href="dice_sim.csv">dice_sim.csv</a></dt>
+        <dd>模擬資料，共 1,000 列。mean_n1、mean_n5、mean_n30 是各組的平均點數，其餘欄位是每一次擲出的點數。</dd>
+        <dt><a href="clt_dice.xlsx">clt_dice.xlsx</a></dt>
+        <dd>試算表，用公式從每一次的點數算出平均、標準差與次數分配。</dd>
+        <dt><a href="settings.txt">settings.txt</a></dt>
+        <dd>完整的模擬設定與軟體版本。</dd>
+      </dl>
+    </div>
+
+    <div class="row">
+      <h3>如何重做</h3>
+      <div>
+        <ol>
+          <li>安裝 Python 3，再安裝兩個套件：<code>pip install numpy matplotlib</code></li>
+          <li>下載 simulate.py，執行 <code>python simulate.py</code></li>
+          <li>亂數種子已經固定，所以會印出和下面相同的結果：</li>
+        </ol>
+<pre>公平骰子，每個條件 1000 組，seed = 20261227
+每組擲 1 次：平均 3.446，標準差 1.738（理論 1.708），最小 1.00，最大 6.00，平均落在 3 到 4 點的有 319 組
+每組擲 5 次：平均 3.501，標準差 0.790（理論 0.764），最小 1.00，最大 5.40，平均落在 3 到 4 點的有 539 組
+每組擲 30 次：平均 3.499，標準差 0.320（理論 0.312），最小 2.47，最大 4.63，平均落在 3 到 4 點的有 891 組
+已產生 dice_sim.csv、settings.txt、figures/clt_dice.png</pre>
+        <p>不執行程式也能核對：打開 clt_dice.xlsx 就能逐格查看公式。把 B2 改成 2 再按 F9，可以重新擲骰。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 任務 B ====================
+       只做任務 A 時，刪掉這整個 <section>、上方選單的「任務 B」，以及實驗說明裡提到任務 B 的句子。
+       這一區只能放彙整結果。問卷的 .jasp 檔、匯出的 CSV、任何一筆個別作答都不能上傳到 GitHub。 -->
+  <section id="task-b">
+    <h2>任務 B｜用 JASP 核對 AI 的問卷分析</h2>
+    <p class="note">本區只放彙整結果、程式碼與報告，不放問卷資料檔、匯出的 CSV 或任何一筆個別作答。</p>
+
+    <div class="row">
+      <h3>研究問題</h3>
+      <p><mark>［待填：一句話寫出研究問題］</mark></p>
+    </div>
+
+    <div class="row">
+      <h3>資料與方法</h3>
+      <table class="facts">
+        <tr><th scope="row">資料</th><td>課程提供的範例問卷「一般民眾對 AI 的認知與態度」</td></tr>
+        <tr><th scope="row">使用變項</th><td><mark>［待填：變項名稱與題目］</mark></td></tr>
+        <tr><th scope="row">編碼</th><td><mark>［待填：選項如何對應到數字、是否重新編碼］</mark></td></tr>
+        <tr><th scope="row">遺漏值</th><td><mark>［待填：「不知道」「拒答」如何處理］</mark></td></tr>
+        <tr><th scope="row">統計方法</th><td><mark>［待填：使用的檢定或信賴區間］</mark></td></tr>
+      </table>
+    </div>
+
+    <div class="row">
+      <h3>結果對照</h3>
+      <!-- 列數可以依你的統計方法增減 -->
+      <div class="scroll" tabindex="0" role="region" aria-label="JASP 與 AI 程式結果對照表">
+        <table class="numbers">
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">JASP</th><th scope="col">AI 寫的程式</th><th scope="col">是否一致</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">有效樣本數</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
+            <tr><th scope="row">估計值</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
+            <tr><th scope="row">檢定統計量</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
+            <tr><th scope="row">自由度</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
+            <tr><th scope="row">p 值</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
+            <tr><th scope="row">95% 信賴區間</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row">
+      <h3>結論</h3>
+      <div class="todo">
+        <p>［待填：用具體數字回答］</p>
+        <ul>
+          <li>兩種工具的結果是否一致？不一致的原因是什麼？</li>
+          <li>這些資料支持什麼結論？</li>
+          <li>還有哪些問題無法回答？</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <h3>檔案下載</h3>
+      <!-- 上傳檔案後改成連結，例如 <a href="analysis.py">analysis.py</a> -->
+      <dl class="files">
+        <dt><mark>［待填：程式檔名］</mark></dt>
+        <dd>AI 產生的分析程式碼。</dd>
+        <dt><mark>［待填：報告檔名］</mark></dt>
+        <dd>短報告（PDF）。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ==================== AI 對話紀錄 ==================== -->
+  <section id="chat">
+    <h2>AI 對話紀錄</h2>
+    <!-- 換成 <a href="分享連結網址">與 Claude 的完整對話紀錄</a>；如果是 PDF，先上傳檔案，再連到檔名 -->
+    <p><mark>［待填：與 Claude 的完整對話紀錄連結］</mark></p>
+  </section>
+
+</main>
+</body>
+</html>
