@@ -33,7 +33,7 @@
   <section id="about">
     <h2>實驗說明</h2>
     <p>本頁整理我在行政統計學「AI 輔助學習實驗」完成的兩項任務。任務 A 配合課本第 8 章「抽樣分配」，用擲骰子的模擬觀察多次抽樣後，樣本平均數會形成什麼樣的分配。任務 B 用 JASP 分析一份問卷，再用 AI 寫的程式重算同一個分析，核對兩邊的結果。</p>
-    <p>使用的 AI 服務是 Claude。程式、試算表與網頁版面由 AI 協助製作，圖表的解讀與結論由我撰寫。</p>
+    <p>使用的 AI 服務是 Claude。程式、試算表與網頁版面由 AI 協助製作，報告也請 AI 校對過；圖表的解讀與結論由我撰寫。</p>
   </section>
 
   <!-- ==================== 任務 A ==================== -->
@@ -140,59 +140,91 @@
 
     <div class="row">
       <h3>研究問題</h3>
-      <p><mark>［待填：一句話寫出研究問題］</mark></p>
+      <p>支持政府嚴格管理 AI 的人，和支持寬鬆管理的人，對 AI 侵犯個人隱私或組織機密的擔心程度是否不同？</p>
     </div>
 
     <div class="row">
       <h3>資料與方法</h3>
       <table class="facts">
         <tr><th scope="row">資料</th><td>課程提供的範例問卷「一般民眾對 AI 的認知與態度」</td></tr>
-        <tr><th scope="row">使用變項</th><td><mark>［待填：變項名稱與題目］</mark></td></tr>
-        <tr><th scope="row">編碼</th><td><mark>［待填：選項如何對應到數字、是否重新編碼］</mark></td></tr>
-        <tr><th scope="row">遺漏值</th><td><mark>［待填：「不知道」「拒答」如何處理］</mark></td></tr>
-        <tr><th scope="row">統計方法</th><td><mark>［待填：使用的檢定或信賴區間］</mark></td></tr>
+        <tr><th scope="row">使用變項</th><td>分組變項：q0046「為了妥善管理AI，您最贊同以下哪種作法？」，選項都以「政府應該」開頭<br>依變項：q0040_0001 對 AI「侵犯個人隱私或組織機密」的擔心程度</td></tr>
+        <tr><th scope="row">編碼</th><td>q0046：1 = 儘量不管制，2 = 相對寬鬆，3 = 稍微嚴格，4 = 儘量嚴格。重新編碼時，1、2 合併為寬鬆組（175 人），3、4 合併為嚴格組（475 人）。<br>q0040_0001：1 = 非常不擔心，2 = 不擔心，3 = 擔心，4 = 非常擔心。這題沒有重新編碼，直接當作 1 到 4 分。</td></tr>
+        <tr><th scope="row">遺漏值</th><td>兩題都沒有「不知道」「拒答」的選項，也沒有人漏答，650 人全部納入分析</td></tr>
+        <tr><th scope="row">統計方法</th><td>獨立樣本 t 檢定（雙尾，α = .05），比較兩組平均。Levene 檢定 p = .034，不假設兩組變異數相等，所以以 Welch 為主要結果，Student 作為對照，並計算平均差的 95% 信賴區間和 Cohen's d。JASP 0.98.1 和 R 4.6.2 各算一次</td></tr>
       </table>
     </div>
 
     <div class="row">
-      <h3>結果對照</h3>
-      <!-- 列數可以依你的統計方法增減 -->
-      <div class="scroll" tabindex="0" role="region" aria-label="JASP 與 AI 程式結果對照表">
+      <h3>回答分布</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="兩組擔心程度的回答分布">
         <table class="numbers">
           <thead>
-            <tr><th scope="col">項目</th><th scope="col">JASP</th><th scope="col">AI 寫的程式</th><th scope="col">是否一致</th></tr>
+            <tr><th scope="col">擔心程度</th><th scope="col">寬鬆組（175 人）</th><th scope="col">嚴格組（475 人）</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">有效樣本數</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
-            <tr><th scope="row">估計值</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
-            <tr><th scope="row">檢定統計量</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
-            <tr><th scope="row">自由度</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
-            <tr><th scope="row">p 值</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
-            <tr><th scope="row">95% 信賴區間</th><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td><td><mark>［待填］</mark></td></tr>
+            <tr><th scope="row">1 非常不擔心</th><td>3 人（1.7%）</td><td>2 人（0.4%）</td></tr>
+            <tr><th scope="row">2 不擔心</th><td>30 人（17.1%）</td><td>28 人（5.9%）</td></tr>
+            <tr><th scope="row">3 擔心</th><td>115 人（65.7%）</td><td>301 人（63.4%）</td></tr>
+            <tr><th scope="row">4 非常擔心</th><td>27 人（15.4%）</td><td>144 人（30.3%）</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
     <div class="row">
+      <h3>結果對照</h3>
+      <div>
+        <div class="scroll" tabindex="0" role="region" aria-label="JASP 與 R 結果對照表">
+          <table class="numbers">
+            <thead>
+              <tr><th scope="col">項目</th><th scope="col">JASP<br>（寬鬆 − 嚴格）</th><th scope="col">R<br>（嚴格 − 寬鬆）</th><th scope="col">是否一致</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">有效樣本數</th><td>650</td><td>650</td><td>一致</td></tr>
+              <tr><th scope="row">嚴格組平均（標準差）</th><td>3.236（0.5692）</td><td>3.236（0.569）</td><td>一致</td></tr>
+              <tr><th scope="row">寬鬆組平均（標準差）</th><td>2.949（0.6276）</td><td>2.949（0.628）</td><td>一致</td></tr>
+              <tr><th scope="row">Levene 檢定 F（p 值）</th><td>4.520（.034）</td><td>4.520（.034）</td><td>一致</td></tr>
+              <tr><th scope="row">Welch t 值（自由度）</th><td>−5.303（285.8）</td><td>5.303（285.817）</td><td>一致，方向相反</td></tr>
+              <tr><th scope="row">Welch p 值</th><td>&lt; .001</td><td>&lt; .001</td><td>一致</td></tr>
+              <tr><th scope="row">平均差</th><td>−0.2872</td><td>0.287</td><td>一致，方向相反</td></tr>
+              <tr><th scope="row">95% 信賴區間（Welch）</th><td>−0.3938 到 −0.1806</td><td>0.181 到 0.394</td><td>一致，方向相反</td></tr>
+              <tr><th scope="row">Cohen's d（Welch）</th><td>−0.4794</td><td>0.479</td><td>一致，方向相反</td></tr>
+              <tr><th scope="row">Student t 值（自由度）</th><td>−5.548（648）</td><td>5.548（648）</td><td>一致，方向相反</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="after">完整的 26 項比對在 <a href="comparison.xlsx">comparison.xlsx</a>。</p>
+      </div>
+    </div>
+
+    <div class="row">
       <h3>結論</h3>
-      <div class="todo">
-        <p>［待填：用具體數字回答］</p>
-        <ul>
-          <li>兩種工具的結果是否一致？不一致的原因是什麼？</li>
-          <li>這些資料支持什麼結論？</li>
-          <li>還有哪些問題無法回答？</li>
-        </ul>
+      <div>
+        <p><strong>兩種工具的結果是否一致？不一致的原因是什麼？</strong><br>
+        兩種工具的結果一致，只有正負號相反。JASP 把 loose 排在第一組，算的是寬鬆減嚴格；R 程式算的是嚴格減寬鬆。兩邊說的都是嚴格組高 0.287 分。表中有些數字的位數不同，是因為 JASP 顯示四位有效數字，R 顯示到小數第三位，計算結果相同。</p>
+        <p><strong>這些資料支持什麼結論？</strong><br>
+        在這 650 位受訪者中，支持嚴格管理 AI 的人比較擔心 AI 侵犯個人隱私或組織機密，平均高 0.287 分，差距接近中等。不過支持寬鬆管理的人也多半擔心：選「擔心」或「非常擔心」的比例，寬鬆組有 81.1%，嚴格組有 93.7%。兩組的差別在於擔心的程度，支持寬鬆管理不等於不在意隱私。</p>
+        <p><strong>還有哪些問題無法回答？</strong><br>
+        這份資料無法回答三個問題：</p>
+        <ol>
+          <li>因果關係：擔心隱私是不是支持嚴格管理的原因。這需要實驗或追蹤調查。</li>
+          <li>全體民眾：一般民眾是否也有同樣的差異。這要看抽樣方式。</li>
+          <li>擔心的對象：受訪者擔心的是個人隱私還是組織機密。這需要把兩者分開提問。</li>
+        </ol>
+        <p>完整的分析過程、對 AI 解讀的檢查和研究限制，都寫在 <a href="report.pdf">短報告</a> 裡。</p>
       </div>
     </div>
 
     <div class="row">
       <h3>檔案下載</h3>
-      <!-- 上傳檔案後改成連結，例如 <a href="analysis.py">analysis.py</a> -->
       <dl class="files">
-        <dt><mark>［待填：程式檔名］</mark></dt>
-        <dd>AI 產生的分析程式碼。</dd>
-        <dt><mark>［待填：報告檔名］</mark></dt>
+        <dt><a href="analysis.R">analysis.R</a></dt>
+        <dd>AI 寫的 R 程式，只輸出彙整結果。</dd>
+        <dt><a href="r_results.txt">r_results.txt</a></dt>
+        <dd>R 在自己的電腦執行後的結果。</dd>
+        <dt><a href="comparison.xlsx">comparison.xlsx</a></dt>
+        <dd>JASP 與 R 的完整對照表，用公式逐項比對。</dd>
+        <dt><a href="report.pdf">report.pdf</a></dt>
         <dd>短報告（PDF）。</dd>
       </dl>
     </div>

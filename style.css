@@ -50,6 +50,7 @@ p { margin: 0 0 1rem; }
   padding: 1.5rem 0;
   border-top: 1px solid var(--line);
 }
+.row > * { min-width: 0; }   /* 讓寬表格在自己的框裡捲動，不會撐寬整頁 */
 .row > p:last-child, .row > div > p:last-child { margin-bottom: 0; }
 
 /* 表格 */
@@ -67,6 +68,8 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 }
 .numbers thead th { background: var(--wash); font-size: 0.875rem; line-height: 1.5; vertical-align: bottom; }
 .numbers th:first-child { text-align: left; }
+
+.after { margin-top: 0.75rem; }
 
 /* 圖表 */
 figure { margin: 0; }
@@ -103,6 +106,6 @@ mark { background: var(--fill); color: var(--ink); padding: 0.1em 0.3em; }
 @media (max-width: 40rem) {
   header { padding-top: 2rem; }
   header h1 { font-size: 1.65rem; }
-  .row { grid-template-columns: 1fr; gap: 0.5rem; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .facts th { width: 6rem; }
 }
